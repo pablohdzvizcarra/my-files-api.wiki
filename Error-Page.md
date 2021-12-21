@@ -8,5 +8,5 @@ In general: Codes in the 2xx range indicate success. Codes in the 4xx range indi
 
 | Error category | HTTP status | Error code | Error message |
 | -------------- | ----------- | ---------- | ------------- |
-| Entity error   | 409         | file_already_registered | The file you’re attempting to upload has already been uploaded. Update the request with an other file or change the filename of the file. |
+| entity error   | 409         | file_already_registered | The file you’re attempting to upload has already been uploaded. Update the request with an other file or change the filename of the file. |
 | Invalid request error | 404| file_invalid_id | You are trying to find a file, with a file id invalid
