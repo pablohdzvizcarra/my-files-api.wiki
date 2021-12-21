@@ -2,15 +2,16 @@
 
 Description of the endpoint available in the application
 
-| URI                                  | Inputs              | Outputs               | Scope | Description                |
-|--------------------------------------|---------------------|-----------------------|-------|----------------------------|
-| POST /api/users                      | $file.request       | 201 Created $file     | write | create user                |
-| GET  /api/auth/active.account/:token | token sent to email | 200 OK                | write | active account of user     |
-| POST /api/auth/login                 | $login.request      | 200 OK $auth.response | read  | get a authentication token |
-| POST /api/files                      | $file               | 201 Created           | write | upload a file              |
-| GET  /api/files/:id                  | file id             | 200 OK $file.csv      | read  | get a file                 |
-| PUT  /api/files/:id                  | file id             | 200 OK                | write | replace a file             |
-| GET  /api/user/:id/files             | user id             | 200 OK                | read  | read all files by user id  |
+| URI                                 | Inputs              | Outputs               | Scope  | Description                |
+|-------------------------------------|---------------------|-----------------------|--------|----------------------------|
+| POST /api/users                     | $file.request       | 201 Created $file     | write  | create user                |
+| GET /api/auth/active.account/:token | token sent to email | 200 OK                | write  | active account of user     |
+| POST /api/auth/login                | $login.request      | 200 OK $auth.response | read   | get a authentication token |
+| POST /api/files                     | $file               | 201 Created           | write  | upload a file              |
+| GET /api/files/:id                  | file id             | 200 OK $file          | read   | get a file                 |
+| PUT /api/files/:id                  | file id             | 200 OK                | write  | replace a file             |
+| GET /api/user/:id/files             | user id             | 200 OK                | read   | read all files by user id  |
+| DELETE /api/files/:id               | file id             | 200 OK $string        | delete | delete a file by id        |
 
 _file.request_
 
