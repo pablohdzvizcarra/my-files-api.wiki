@@ -8,8 +8,26 @@ failed, etc.). Codes in the 5xx range indicate an error with the server (these a
 
 ## Errors occurring in the API was described in the next table.
 
-| Error category        | HTTP status | Error code              | Error message                                                                                                                             |
-|-----------------------|-------------|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| entity error          | 409         | file_already_registered | The file you’re attempting to upload has already been uploaded. Update the request with an other file or change the filename of the file. |
-| Invalid request error | 404         | file_invalid_id         | You are trying to find a file, with a file id invalid                                                                                     |
-| invalid request error | 400         | file_invalid_extension  | You are trying to upload a file with a different format to CSV                                                                            |
+| Error category        | HTTP status code | Error code              | Description                                                                                                                               |
+|-----------------------|------------------|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| entity error          | 409              | file_already_registered | The file you’re attempting to upload has already been uploaded. Update the request with an other file or change the filename of the file. |
+| invalid request error | 404              | file_id_invalid         | You try found a file, with invalid file id                                                                                                |
+| invalid request error | 400              | file_invalid_extension  | You try upload a file with an invalid extension                                                                                           |
+| api error             | 500              | webhook_error           | An error occurred with the execution of the webhook                                                                                       |
+
+## Error Types
+
+- **api error:** API errors cover other type of problem, and are extremely uncommon.
+- **entity error:** These errors occurs when something it was wrong to try modified the entities.
+- **invalid request error:** Invalid request errors arise when your request has invalid parameters.
+
+## Error Codes
+
+- **file_already_registered:** you try to upload a file already registered
+- **file_id_invalid:** The id isn't assigned to any resource.
+- **file_invalid_extension:** The extension of the file is different to CSV, remember only can save
+  files with extension CSV.
+- **webhook_error:** An error occurred with the webhook (e.g, connection refused, temporally
+  problem)
+
+## HTTP Status Code Summary
